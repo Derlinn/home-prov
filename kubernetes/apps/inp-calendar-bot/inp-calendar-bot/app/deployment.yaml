@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: inp-calendar-bot
-          image: ghcr.io/akt0o/inp-calendar-bot:0.0.4
+          image: ghcr.io/akt0o/inp-calendar-bot:0.0.5
           imagePullPolicy: IfNotPresent
           command: ["/bin/sh", "-c"]
           args:
