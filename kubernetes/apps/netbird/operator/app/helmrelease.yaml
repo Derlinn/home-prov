@@ -12,7 +12,7 @@ spec:
     name: netbird-operator
   values:
     managementURL: https://netbird.${DOMAIN}
-    routingClientImage: docker.io/netbirdio/netbird:0.77.1
+    routingClientImage: docker.io/netbirdio/netbird:0.84.1
     cluster:
       name: linderis
       dns: svc.cluster.local
