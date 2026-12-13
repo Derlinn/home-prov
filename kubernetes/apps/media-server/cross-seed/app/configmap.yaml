@@ -29,7 +29,7 @@ data:
     const config = [
       "const apiKey = process.env.PROWLARR_API_KEY;",
       "const torznab = [" + privateIndexerIds.join(", ") + "].map(",
-      "  (id) => \"" + prowlarr + "/\" + id + "/api?apikey=\" + apiKey,",
+      "  (id) => \"" + prowlarr + "/\" + id + \"/api?apikey=\" + apiKey,",
       ");",
       "",
       "module.exports = {",
