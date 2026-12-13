@@ -43,6 +43,8 @@ data:
       "  duplicateCategories: true,",
       "  rssCadence: \"15 minutes\",",
       "  searchCadence: \"1 day\",",
+      "  excludeRecentSearch: \"3 days\",",
+      "  excludeOlder: \"2 weeks\",",
       "  includeSingleEpisodes: false,",
       "  outputDir: null,",
       "};",
