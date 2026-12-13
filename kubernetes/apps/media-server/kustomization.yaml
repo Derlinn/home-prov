@@ -16,6 +16,7 @@ resources:
   - ./sonarr/ks.yaml
   - ./jellyseerr/ks.yaml
   - ./vpn-stack/ks.yaml
+  - ./cross-seed/ks.yaml
   - ./prowlarr/ks.yaml
   - ./bazarr/ks.yaml
   - ./flaresolverr/ks.yaml

@@ -1,0 +1,53 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cross-seed-config
+  annotations:
+    kustomize.toolkit.fluxcd.io/substitute: disabled
+data:
+  generate-config.mjs: |
+    import { writeFile } from "node:fs/promises";
+
+    const apiKey = process.env.PROWLARR_API_KEY;
+    const prowlarr = "http://prowlarr.media-server.svc.cluster.local:9696";
+    const response = await fetch(prowlarr + "/api/v1/indexer?apikey=" + apiKey);
+
+    if (!response.ok) {
+      throw new Error("Prowlarr returned HTTP " + response.status);
+    }
+
+    const indexers = await response.json();
+    const privateIndexerIds = indexers
+      .filter((indexer) => indexer.enable === true && indexer.privacy === "private")
+      .map((indexer) => indexer.id);
+
+    if (privateIndexerIds.length === 0) {
+      throw new Error("Prowlarr has no enabled private indexer");
+    }
+
+    const config = [
+      "const apiKey = process.env.PROWLARR_API_KEY;",
+      "const torznab = [" + privateIndexerIds.join(", ") + "].map(",
+      "  (id) => \"" + prowlarr + "/\" + id + "/api?apikey=\" + apiKey,",
+      ");",
+      "",
+      "module.exports = {",
+      "  torznab,",
+      "  torrentClients: [",
+      "    \"qbittorrent:http://vpn-stack.media-server.svc.cluster.local:8080\",",
+      "  ],",
+      "  useClientTorrents: true,",
+      "  action: \"inject\",",
+      "  matchMode: \"strict\",",
+      "  duplicateCategories: true,",
+      "  rssCadence: \"15 minutes\",",
+      "  searchCadence: \"1 day\",",
+      "  includeSingleEpisodes: false,",
+      "  outputDir: null,",
+      "};",
+      "",
+    ].join("\n");
+
+    await writeFile("/config/config.js", config);
+    console.log("Generated cross-seed config for private Prowlarr indexers: " + privateIndexerIds.join(", "));

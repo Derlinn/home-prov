@@ -1,0 +1,92 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: cross-seed
+  annotations:
+    configmap.reloader.stakater.com/reload: cross-seed-config
+    secret.reloader.stakater.com/reload: cross-seed-credentials
+spec:
+  chart:
+    spec:
+      chart: app-template
+      version: '3.7.3'
+      interval: 5h
+      sourceRef:
+        kind: HelmRepository
+        name: bjw-s
+        namespace: media-server
+  releaseName: cross-seed
+  interval: 1h
+  values:
+    controllers:
+      main:
+        initContainers:
+          generate-config:
+            image:
+              repository: ghcr.io/cross-seed/cross-seed
+              tag: '6'
+            command:
+              - node
+              - /scripts/generate-config.mjs
+            envFrom:
+              - secretRef:
+                  name: cross-seed-credentials
+            securityContext:
+              runAsUser: 1001
+              runAsGroup: 1001
+        containers:
+          app:
+            image:
+              repository: ghcr.io/cross-seed/cross-seed
+              tag: '6'
+            command:
+              - cross-seed
+              - daemon
+            envFrom:
+              - secretRef:
+                  name: cross-seed-credentials
+            probes:
+              liveness:
+                enabled: true
+              readiness:
+                enabled: true
+
+    defaultPodOptions:
+      securityContext:
+        runAsUser: 1001
+        runAsGroup: 1001
+        fsGroup: 1001
+        fsGroupChangePolicy: OnRootMismatch
+
+    persistence:
+      config:
+        type: persistentVolumeClaim
+        storageClass: longhorn-production-v1
+        accessMode: ReadWriteOnce
+        size: 1Gi
+        advancedMounts:
+          main:
+            app:
+              - path: /config
+            generate-config:
+              - path: /config
+      config-file:
+        type: configMap
+        name: cross-seed-config
+        advancedMounts:
+          main:
+            app:
+              - path: /scripts/generate-config.mjs
+                subPath: generate-config.mjs
+                readOnly: true
+            generate-config:
+              - path: /scripts/generate-config.mjs
+                subPath: generate-config.mjs
+                readOnly: true
+      data:
+        existingClaim: media-server-nas-data
+        advancedMounts:
+          main:
+            app:
+              - path: /data
