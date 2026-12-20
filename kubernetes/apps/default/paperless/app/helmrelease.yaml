@@ -98,7 +98,7 @@ spec:
           app:
             image:
               repository: valkey/valkey
-              tag: 8.1.1-alpine
+              tag: 8.1.13-alpine
             command:
               - valkey-server
               - --save
