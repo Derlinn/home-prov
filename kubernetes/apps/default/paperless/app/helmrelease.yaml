@@ -58,6 +58,8 @@ spec:
                   secretKeyRef:
                     name: paperless-secret
                     key: PAPERLESS_ADMIN_MAIL
+              PAPERLESS_SOCIAL_ACCOUNT_SYNC_GROUPS: "true"
+              PAPERLESS_SOCIAL_ACCOUNT_SYNC_SUPERUSER_GROUP: linderis_admin
             probes:
               liveness:
                 enabled: true

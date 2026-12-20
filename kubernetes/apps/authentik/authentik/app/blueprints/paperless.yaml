@@ -10,6 +10,18 @@ entries:
       name: linderis_paperless
     attrs:
       is_superuser: false
+  - model: authentik_providers_oauth2.scopemapping
+    id: paperless-groups-scope
+    state: present
+    identifiers:
+      name: Paperless groups
+    attrs:
+      scope_name: groups
+      description: Authentik groups for Paperless authorization
+      expression: |
+        return {
+            "groups": [group.name for group in request.user.groups.all()],
+        }
   - model: authentik_providers_oauth2.oauth2provider
     id: paperless-provider
     state: present
@@ -38,6 +50,7 @@ entries:
         - !Find [authentik_providers_oauth2.scopemapping, [scope_name, openid]]
         - !Find [authentik_providers_oauth2.scopemapping, [scope_name, email]]
         - !Find [authentik_providers_oauth2.scopemapping, [scope_name, profile]]
+        - !KeyOf paperless-groups-scope
       redirect_uris:
         - matching_mode: strict
           redirect_uri_type: authorization
