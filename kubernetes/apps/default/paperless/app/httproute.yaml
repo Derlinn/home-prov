@@ -12,5 +12,5 @@ spec:
     - paperless.${DOMAIN}
   rules:
     - backendRefs:
-        - name: paperless-paperless
+        - name: paperless
           port: 8000
