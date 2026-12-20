@@ -1,0 +1,51 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: trilium
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: trilium
+  interval: 1h
+  values:
+    controllers:
+      trilium:
+        pod:
+          securityContext:
+            fsGroup: 1000
+        containers:
+          app:
+            image:
+              repository: triliumnext/trilium
+              tag: v0.108.1
+            env:
+              TZ: Europe/Paris
+            ports:
+              - name: http
+                containerPort: 8080
+            resources:
+              requests:
+                cpu: 100m
+                memory: 256Mi
+              limits:
+                memory: 1Gi
+
+    service:
+      trilium:
+        controller: trilium
+        ports:
+          http:
+            port: 8080
+
+    persistence:
+      data:
+        type: persistentVolumeClaim
+        storageClass: longhorn-production-v1
+        accessMode: ReadWriteOnce
+        size: 10Gi
+        advancedMounts:
+          trilium:
+            app:
+              - path: /home/node/trilium-data

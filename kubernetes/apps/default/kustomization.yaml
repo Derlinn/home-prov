@@ -18,3 +18,4 @@ resources:
   - paperless/ks.yaml
 #  - parkshield/ks.yaml
   - rackula/ks.yaml
+  - trilium/ks.yaml
