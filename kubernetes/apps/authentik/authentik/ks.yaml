@@ -5,6 +5,9 @@ kind: Kustomization
 metadata:
   name: authentik
 spec:
+  dependsOn:
+    - name: cloudnative-pg
+      namespace: cnpg-system
   interval: 30m
   path: ./kubernetes/apps/authentik/authentik/app
   postBuild:

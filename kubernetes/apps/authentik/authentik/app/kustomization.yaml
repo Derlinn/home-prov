@@ -5,6 +5,7 @@ kind: Kustomization
 resources:
   - ./helmrepository.yaml
   - ./helmrelease.yaml
+  - ./cloudnative-pg-cluster.yaml
   - ./postgresql.yaml
   - ./redis.yaml
   - ./httproute.yaml

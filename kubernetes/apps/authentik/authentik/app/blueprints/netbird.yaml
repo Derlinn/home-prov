@@ -17,6 +17,13 @@ entries:
       name: linderis_netbird_admins
     attrs:
       is_superuser: false
+  - model: authentik_core.group
+    id: netbird-ps5-group
+    state: present
+    identifiers:
+      name: linderis_netbird_ps5
+    attrs:
+      is_superuser: false
   - model: authentik_providers_oauth2.scopemapping
     id: netbird-groups-scope
     state: present
@@ -97,4 +104,12 @@ entries:
       group: !KeyOf netbird-admins-group
     attrs:
       order: 2
+      enabled: true
+  - model: authentik_policies.policybinding
+    state: present
+    identifiers:
+      target: !KeyOf netbird-app
+      group: !KeyOf netbird-ps5-group
+    attrs:
+      order: 3
       enabled: true
