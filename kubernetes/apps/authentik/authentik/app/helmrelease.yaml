@@ -125,6 +125,11 @@ spec:
             secretKeyRef:
               name: authentik-credentials
               key: netbird-client-secret
+        - name: AUTHENTIK_PAPERLESS_CLIENT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: authentik-credentials
+              key: paperless-client-secret
 
     blueprints:
       configMaps:

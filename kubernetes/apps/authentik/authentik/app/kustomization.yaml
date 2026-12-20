@@ -28,6 +28,7 @@ configMapGenerator:
       - blueprints/maigret.yaml
       - blueprints/netbird.yaml
       - blueprints/netbox.yaml
+      - blueprints/paperless.yaml
       - blueprints/prometheus.yaml
       - blueprints/qbittorrent.yaml
       - blueprints/quarantine.yaml
