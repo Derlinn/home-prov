@@ -25,6 +25,7 @@ resources:
     - ./allow-authentik-internal.yaml
     - ./allow-devtools-internal.yaml
     - ./allow-netbox-internal.yaml
+    - ./allow-netbox-cnpg-ingress.yaml
     - ./allow-glpi-internal.yaml
     - ./allow-glpi-agent-egress.yaml
     - ./allow-rackula-internal.yaml

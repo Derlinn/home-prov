@@ -24,3 +24,8 @@ spec:
         - matchLabels:
             io.kubernetes.pod.namespace: default
             app.kubernetes.io/instance: netbox
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: default
+            cnpg.io/cluster: netbox-db-cnpg
+            cnpg.io/instanceRole: primary
