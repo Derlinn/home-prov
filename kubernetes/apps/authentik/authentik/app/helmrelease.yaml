@@ -130,6 +130,11 @@ spec:
             secretKeyRef:
               name: authentik-credentials
               key: paperless-client-secret
+        - name: AUTHENTIK_TRILIUM_CLIENT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: authentik-credentials
+              key: trilium-client-secret
 
     blueprints:
       configMaps:

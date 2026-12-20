@@ -36,6 +36,7 @@ configMapGenerator:
       - blueprints/radarr.yaml
       - blueprints/social-analyzer.yaml
       - blueprints/sonarr.yaml
+      - blueprints/trilium.yaml
       - blueprints/vaultwarden.yaml
     options:
       disableNameSuffixHash: true
