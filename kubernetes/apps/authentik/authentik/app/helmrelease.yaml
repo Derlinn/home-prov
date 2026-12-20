@@ -23,8 +23,8 @@ spec:
       targetPath: authentik.secret_key
       optional: false
     - kind: Secret
-      name: authentik-credentials
-      valuesKey: postgresql-password
+      name: authentik-db-app
+      valuesKey: password
       targetPath: authentik.postgresql.password
       optional: false
   values:
@@ -135,7 +135,7 @@ spec:
         enabled: false
       log_level: info
       postgresql:
-        host: authentik-db
+        host: authentik-db-rw
         port: 5432
         name: authentik
         user: authentik
@@ -156,4 +156,3 @@ spec:
       # Blueprint discovery only runs hourly and misses kubelet's symlink swap.
       deploymentAnnotations:
         configmap.reloader.stakater.com/reload: authentik-blueprints
-
