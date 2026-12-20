@@ -31,7 +31,6 @@ resources:
     - ./allow-media-server-internal.yaml
     - ./allow-home-automation-internal.yaml
     - ./allow-netbird-internal.yaml
-    - ./allow-netbird-authentik-db.yaml
     - ./allow-wireguard-egress.yaml
     - ./allow-rathole-egress.yaml
     - ./allow-netbird-router-egress.yaml
