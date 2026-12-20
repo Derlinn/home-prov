@@ -1,0 +1,144 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: paperless
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: paperless
+  interval: 1h
+  values:
+    controllers:
+      paperless:
+        containers:
+          app:
+            image:
+              repository: ghcr.io/paperless-ngx/paperless-ngx
+              tag: 3.6.2
+            env:
+              PAPERLESS_URL: https://paperless.${DOMAIN}
+              PAPERLESS_ALLOWED_HOSTS: paperless.${DOMAIN}
+              PAPERLESS_CSRF_TRUSTED_ORIGINS: https://paperless.${DOMAIN}
+              PAPERLESS_TIME_ZONE: Europe/Paris
+              PAPERLESS_OCR_LANGUAGE: fra+eng
+              PAPERLESS_DBHOST: paperless-db-rw
+              PAPERLESS_DBPORT: "5432"
+              PAPERLESS_DBNAME: paperless
+              PAPERLESS_DBUSER: paperless
+              PAPERLESS_DBPASS:
+                valueFrom:
+                  secretKeyRef:
+                    name: paperless-db-app
+                    key: password
+              PAPERLESS_REDIS: redis://paperless-valkey:6379
+              PAPERLESS_APPS: allauth.socialaccount.providers.openid_connect
+              PAPERLESS_SECRET_KEY:
+                valueFrom:
+                  secretKeyRef:
+                    name: paperless-secret
+                    key: PAPERLESS_SECRET_KEY
+              PAPERLESS_SOCIALACCOUNT_PROVIDERS:
+                valueFrom:
+                  secretKeyRef:
+                    name: paperless-secret
+                    key: PAPERLESS_SOCIALACCOUNT_PROVIDERS
+            probes:
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /api/
+                    port: 8000
+                  initialDelaySeconds: 30
+                  periodSeconds: 20
+                  failureThreshold: 5
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /api/
+                    port: 8000
+                  initialDelaySeconds: 20
+                  periodSeconds: 10
+            resources:
+              requests:
+                cpu: 100m
+                memory: 512Mi
+              limits:
+                memory: 2Gi
+
+      valkey:
+        containers:
+          app:
+            image:
+              repository: valkey/valkey
+              tag: 8.1.1-alpine
+            command:
+              - valkey-server
+              - --save
+              - ""
+              - --appendonly
+              - "no"
+            probes:
+              liveness:
+                enabled: true
+              readiness:
+                enabled: true
+            resources:
+              requests:
+                cpu: 10m
+                memory: 32Mi
+              limits:
+                memory: 128Mi
+
+    service:
+      paperless:
+        controller: paperless
+        nameOverride: paperless
+        ports:
+          http:
+            port: 8000
+      valkey:
+        controller: valkey
+        nameOverride: paperless-valkey
+        ports:
+          redis:
+            port: 6379
+
+    persistence:
+      data:
+        type: persistentVolumeClaim
+        storageClass: longhorn-production-v1
+        accessMode: ReadWriteOnce
+        size: 5Gi
+        globalMounts:
+          - path: /usr/src/paperless/data
+      media:
+        type: persistentVolumeClaim
+        storageClass: longhorn-production-v1
+        accessMode: ReadWriteOnce
+        size: 20Gi
+        globalMounts:
+          - path: /usr/src/paperless/media
+      consume:
+        type: persistentVolumeClaim
+        storageClass: longhorn-production-v1
+        accessMode: ReadWriteOnce
+        size: 10Gi
+        globalMounts:
+          - path: /usr/src/paperless/consume
+      export:
+        type: persistentVolumeClaim
+        storageClass: longhorn-production-v1
+        accessMode: ReadWriteOnce
+        size: 10Gi
+        globalMounts:
+          - path: /usr/src/paperless/export
+      valkey-data:
+        type: emptyDir
+        controller: valkey
+        globalMounts:
+          - path: /data

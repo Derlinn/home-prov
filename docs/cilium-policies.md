@@ -182,6 +182,8 @@ Meme forme pour toutes : les pods selectionnes acceptent l'ingress et l'egress d
 | `allow-vaultwarden-internal` | `policies/allow-vaultwarden-internal.yaml` | namespace `vaultwarden` |
 | `allow-netbox-internal` | `policies/allow-netbox-internal.yaml` | namespace `default`, label `app.kubernetes.io/instance: netbox` |
 | `allow-netbox-cnpg-ingress` | `policies/allow-netbox-cnpg-ingress.yaml` | NetBox vers le primaire CNPG `netbox-db-cnpg` sur 5432 |
+| `allow-paperless-internal` | `policies/allow-paperless-internal.yaml` | Paperless et Valkey, avec egress vers `paperless-db` |
+| `allow-paperless-cnpg-ingress` | `policies/allow-paperless-cnpg-ingress.yaml` | Paperless vers le primaire CNPG `paperless-db` sur 5432 |
 | `allow-glpi-internal` | `policies/allow-glpi-internal.yaml` | namespace `default`, label `app.kubernetes.io/instance: glpi` (nginx/php-fpm vers mariadb et valkey) |
 | `allow-rackula-internal` | `policies/allow-rackula-internal.yaml` | namespace `default`, label `app.kubernetes.io/instance: rackula` (frontend nginx vers son API sur 3001) |
 | `allow-netbird-internal` | `policies/allow-netbird-internal.yaml` | namespace `netbird` (server, dashboard, postgres, futurs peers operateur) |

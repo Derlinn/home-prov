@@ -1,0 +1,23 @@
+---
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  name: allow-paperless-cnpg-ingress
+spec:
+  enableDefaultDeny:
+    egress: false
+    ingress: false
+  endpointSelector:
+    matchLabels:
+      io.kubernetes.pod.namespace: default
+      cnpg.io/cluster: paperless-db
+      cnpg.io/instanceRole: primary
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: default
+            app.kubernetes.io/instance: paperless
+      toPorts:
+        - ports:
+            - port: "5432"
+              protocol: TCP

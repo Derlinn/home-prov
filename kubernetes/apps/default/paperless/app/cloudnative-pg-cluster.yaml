@@ -1,0 +1,16 @@
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: paperless-db
+spec:
+  instances: 1
+  bootstrap:
+    initdb:
+      database: paperless
+      owner: paperless
+  storage:
+    size: 5Gi
+    storageClass: longhorn-encrypted-v1
+  monitoring:
+    enablePodMonitor: true
