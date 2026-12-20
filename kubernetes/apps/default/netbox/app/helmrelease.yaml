@@ -48,18 +48,14 @@ spec:
     # Memory keeps a limit exceeding it kills the container instead of slowing
     # it down. Postgres was sitting at 169Mi against a 192Mi cap.
     postgresql:
-      # Bitnami only publishes `latest` on Docker Hub since 2025, so a digest is
-      # the only way to pin. Currently 18.3.0.
-      image:
-        digest: sha256:228ef23ed3b9eb678ae557f3dcaf80fe1d217fb9e0a4fcb75279b2b2b858c3ff
-      primary:
-        resourcesPreset: "none"
-        resources:
-          requests:
-            cpu: 100m
-            memory: 192Mi
-          limits:
-            memory: 384Mi
+      enabled: false
+    externalDatabase:
+      host: netbox-db-cnpg-rw
+      port: 5432
+      database: netbox
+      username: netbox
+      existingSecretName: netbox-db-cnpg-app
+      existingSecretKey: password
     valkey:
       enabled: true
       # Same as postgresql: digest-pinned. Currently 9.0.3.
