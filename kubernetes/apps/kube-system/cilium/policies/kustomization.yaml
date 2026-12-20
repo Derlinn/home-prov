@@ -14,6 +14,7 @@ resources:
     - ./allow-prometheus-ingress.yaml
     - ./allow-prometheus-egress.yaml
     - ./allow-cloudnative-pg-internal.yaml
+    - ./allow-cloudnative-pg-egress.yaml
     - ./allow-envoy-gateway.yaml
     - ./allow-envoy-egress.yaml
     - ./allow-envoy-backends.yaml

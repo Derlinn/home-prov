@@ -10,12 +10,12 @@ spec:
     ingress: false
   endpointSelector:
     matchLabels:
-      io.kubernetes.pod.namespace: cnpg-system
-      app.kubernetes.io/name: cloudnative-pg
-  egress:
-    - toEndpoints:
+      cnpg.io/podRole: instance
+  ingress:
+    - fromEndpoints:
         - matchLabels:
-            cnpg.io/podRole: instance
+            io.kubernetes.pod.namespace: cnpg-system
+            app.kubernetes.io/name: cloudnative-pg
       toPorts:
         - ports:
             - port: "8000"

@@ -112,7 +112,7 @@ Prometheus peut initier des connexions vers tous les endpoints du cluster sur le
 
 **Fichier :** `policies/allow-cloudnative-pg-internal.yaml`
 
-L'operateur CloudNativePG (`cnpg-system`) peut joindre les instances PostgreSQL gerees sur le port 8000, utilise par leur endpoint de statut HTTPS. Le port 9187 est autorise par les policies Prometheus pour le scraping des metriques.
+L'operateur CloudNativePG (`cnpg-system`) peut joindre les instances PostgreSQL gerees sur le port 8000, utilise par leur endpoint de statut HTTPS. La policy `allow-cloudnative-pg-egress` couvre la sortie de l'operateur et cette policy couvre l'ingress des instances. Le port 9187 est autorise par les policies Prometheus pour le scraping des metriques.
 
 ---
 
