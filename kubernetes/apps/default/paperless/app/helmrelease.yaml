@@ -51,6 +51,9 @@ spec:
                   httpGet:
                     path: /api/
                     port: 8000
+                    httpHeaders:
+                      - name: Host
+                        value: paperless.${DOMAIN}
                   initialDelaySeconds: 30
                   periodSeconds: 20
                   failureThreshold: 5
@@ -61,6 +64,9 @@ spec:
                   httpGet:
                     path: /api/
                     port: 8000
+                    httpHeaders:
+                      - name: Host
+                        value: paperless.${DOMAIN}
                   initialDelaySeconds: 20
                   periodSeconds: 10
             resources:
