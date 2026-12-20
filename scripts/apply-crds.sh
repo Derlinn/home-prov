@@ -21,6 +21,7 @@ log_warn() {
 
 # Chart definitions
 declare -A CHARTS_URL=(
+    ["cloudnative-pg"]="oci://ghcr.io/cloudnative-pg/charts/cloudnative-pg"
     ["cloudflare-dns"]="oci://ghcr.io/home-operations/charts-mirror/external-dns"
     ["envoy-gateway"]="oci://mirror.gcr.io/envoyproxy/gateway-helm"
     ["grafana-operator"]="oci://ghcr.io/grafana/helm-charts/grafana-operator"
@@ -31,6 +32,8 @@ declare -A CHARTS_URL=(
 # This script pre-applies CRDs before Flux takes over, so a stale version here
 # installs CRDs older than the chart that will own them.
 declare -A CHARTS_VERSION=(
+    # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/charts/cloudnative-pg
+    ["cloudnative-pg"]="0.30.0"
     # renovate: datasource=docker depName=ghcr.io/home-operations/charts-mirror/external-dns
     ["cloudflare-dns"]="1.22.0"
     # renovate: datasource=docker depName=mirror.gcr.io/envoyproxy/gateway-helm
@@ -42,6 +45,7 @@ declare -A CHARTS_VERSION=(
 )
 
 declare -A CHARTS_NAMESPACE=(
+    ["cloudnative-pg"]="cnpg-system"
     ["cloudflare-dns"]="network"
     ["envoy-gateway"]="network"
     ["grafana-operator"]="observability"
