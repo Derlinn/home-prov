@@ -97,13 +97,13 @@ spec:
     service:
       paperless:
         controller: paperless
-        nameOverride: paperless
+        forceRename: paperless
         ports:
           http:
             port: 8000
       valkey:
         controller: valkey
-        nameOverride: paperless-valkey
+        forceRename: paperless-valkey
         ports:
           redis:
             port: 6379
@@ -114,31 +114,40 @@ spec:
         storageClass: longhorn-production-v1
         accessMode: ReadWriteOnce
         size: 5Gi
-        globalMounts:
-          - path: /usr/src/paperless/data
+        advancedMounts:
+          paperless:
+            app:
+              - path: /usr/src/paperless/data
       media:
         type: persistentVolumeClaim
         storageClass: longhorn-production-v1
         accessMode: ReadWriteOnce
         size: 20Gi
-        globalMounts:
-          - path: /usr/src/paperless/media
+        advancedMounts:
+          paperless:
+            app:
+              - path: /usr/src/paperless/media
       consume:
         type: persistentVolumeClaim
         storageClass: longhorn-production-v1
         accessMode: ReadWriteOnce
         size: 10Gi
-        globalMounts:
-          - path: /usr/src/paperless/consume
+        advancedMounts:
+          paperless:
+            app:
+              - path: /usr/src/paperless/consume
       export:
         type: persistentVolumeClaim
         storageClass: longhorn-production-v1
         accessMode: ReadWriteOnce
         size: 10Gi
-        globalMounts:
-          - path: /usr/src/paperless/export
+        advancedMounts:
+          paperless:
+            app:
+              - path: /usr/src/paperless/export
       valkey-data:
         type: emptyDir
-        controller: valkey
-        globalMounts:
-          - path: /data
+        advancedMounts:
+          valkey:
+            app:
+              - path: /data
