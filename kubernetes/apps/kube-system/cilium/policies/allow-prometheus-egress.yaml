@@ -62,3 +62,5 @@ spec:
             # metrics-server
             - port: "10250"
               protocol: TCP
+            - port: "9187"
+              protocol: TCP

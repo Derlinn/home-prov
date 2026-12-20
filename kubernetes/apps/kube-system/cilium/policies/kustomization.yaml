@@ -13,6 +13,7 @@ resources:
     - ./allow-observability-internal.yaml
     - ./allow-prometheus-ingress.yaml
     - ./allow-prometheus-egress.yaml
+    - ./allow-cloudnative-pg-internal.yaml
     - ./allow-envoy-gateway.yaml
     - ./allow-envoy-egress.yaml
     - ./allow-envoy-backends.yaml
@@ -30,6 +31,7 @@ resources:
     - ./allow-media-server-internal.yaml
     - ./allow-home-automation-internal.yaml
     - ./allow-netbird-internal.yaml
+    - ./allow-netbird-authentik-db.yaml
     - ./allow-wireguard-egress.yaml
     - ./allow-rathole-egress.yaml
     - ./allow-netbird-router-egress.yaml

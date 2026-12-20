@@ -64,3 +64,5 @@ spec:
             # blackbox-exporter
             - port: "9115"
               protocol: TCP
+            - port: "9187"
+              protocol: TCP

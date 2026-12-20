@@ -94,7 +94,7 @@ Les pods du namespace `flux-system` peuvent communiquer entre eux (ingress et eg
 
 **Fichier :** `policies/allow-prometheus-ingress.yaml`
 
-Prometheus (`observability`, label `app.kubernetes.io/name: prometheus`) peut scraper tous les pods sur 18 ports de metriques : 9090, 9100, 9153, 9402, 8080 (dont gatus), 8081, 9500 (longhorn-manager), 9962 (cilium-agent), 9963 (cilium-operator), 9964 (envoy-metrics), 9965 (hubble), 19001 (envoy-gateway), 7979 (external-dns), 9300 (authentik), 8443 (kube-green), 10250 (metrics-server), 80 (echo), 9115 (blackbox-exporter).
+Prometheus (`observability`, label `app.kubernetes.io/name: prometheus`) peut scraper tous les pods sur 19 ports de metriques : 9090, 9100, 9153, 9402, 8080 (dont gatus), 8081, 9500 (longhorn-manager), 9962 (cilium-agent), 9963 (cilium-operator), 9964 (envoy-metrics), 9965 (hubble), 19001 (envoy-gateway), 7979 (external-dns), 9300 (authentik), 8443 (kube-green), 10250 (metrics-server), 80 (echo), 9115 (blackbox-exporter), 9187 (CloudNativePG).
 
 Cette policy doit rester symetrique avec `allow-prometheus-egress` : un port present d'un seul cote laisse le scrape en timeout.
 
@@ -104,7 +104,15 @@ Cette policy doit rester symetrique avec `allow-prometheus-egress` : un port pre
 
 **Fichier :** `policies/allow-prometheus-egress.yaml`
 
-Prometheus peut initier des connexions vers tous les endpoints du cluster sur 17 ports : les memes que `allow-prometheus-ingress`, sauf 3001 et 9115 qui sont couverts par `allow-observability-internal` (meme namespace).
+Prometheus peut initier des connexions vers tous les endpoints du cluster sur les memes ports que `allow-prometheus-ingress`.
+
+---
+
+## allow-cloudnative-pg-internal
+
+**Fichier :** `policies/allow-cloudnative-pg-internal.yaml`
+
+L'operateur CloudNativePG (`cnpg-system`) peut joindre les instances PostgreSQL gerees sur le port 8000, utilise par leur endpoint de statut HTTPS. Le port 9187 est autorise par les policies Prometheus pour le scraping des metriques.
 
 ---
 
@@ -217,6 +225,7 @@ Homepage interroge l'API de chaque service pour alimenter ses widgets : 7878 (ra
 | `allow-clamav-egress` | `policies/allow-clamav-egress.yaml` | clamav (`media-server`) | `world` | 80 (freshclam CVD, 443/DNS déjà globaux) |
 | `allow-glpi-agent-egress` | `policies/allow-glpi-agent-egress.yaml` | glpi (`default`) | `10.25.0.0/16` (tout le LAN, futurs agents) | 62354 (GLPI-Agent httpd, inventaire distant) |
 | `allow-netbird-router-egress` | `policies/allow-netbird-router-egress.yaml` | peers de routage NetBird (`netbird`, label `app.kubernetes.io/name: netbird-router`) | `10.25.0.0/16` (forward vers le LAN) + `world` | 3478 UDP (STUN), 5555 UDP, 49152-65535 UDP (hole punching) |
+| `allow-netbird-authentik-db` | `policies/allow-netbird-authentik-db.yaml` | job `netbird-group-sync` (`netbird`) | postgres Authentik (`authentik`) | 5432 TCP (lecture des appartenances de groupes) |
 
 
 ---
@@ -226,4 +235,3 @@ Homepage interroge l'API de chaque service pour alimenter ses widgets : 7878 (ra
 `cert-manager`, `kube-green`, `kubernetes-replicator` et `system-upgrade` n'ont aucune policy propre. Ils fonctionnent uniquement grace aux policies a `endpointSelector: {}` qui s'appliquent a tous les pods : `default-deny` (vers l'hote et l'API), `allow-kube-api`, `allow-kube-apiserver-webhooks`, `allow-dns`, `allow-https-egress` et `allow-lan-ingress`.
 
 Consequence pratique : ces composants peuvent joindre l'API Kubernetes, le DNS et l'exterieur en HTTPS, mais rien d'autre. Un besoin sortant sur un port different demande une policy dediee.
-
