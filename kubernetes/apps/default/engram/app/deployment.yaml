@@ -1,0 +1,84 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: engram
+  labels:
+    app.kubernetes.io/name: engram
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: engram
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: engram
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: engram
+          image: docker.io/nite07/engram:v0.4.0@sha256:b7e7124a9439128dc93678ca3a712abc9d650ac577abd3c74a4839de872a3faf
+          env:
+            - name: BASE_URL
+              value: https://engram.${DOMAIN}
+            - name: DB_DRIVER
+              value: sqlite
+            - name: DB_DSN
+              value: /data/engram.db
+            - name: MEDIA_DIR
+              value: /data/media
+          envFrom:
+            - secretRef:
+                name: engram-secret
+          ports:
+            - name: http
+              containerPort: 8080
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 5
+            failureThreshold: 24
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: engram-data
+        - name: tmp
+          emptyDir: {}

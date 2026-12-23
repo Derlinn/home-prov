@@ -135,6 +135,11 @@ spec:
             secretKeyRef:
               name: authentik-credentials
               key: trilium-client-secret
+        - name: AUTHENTIK_ENGRAM_CLIENT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: authentik-credentials
+              key: engram-client-secret
 
     blueprints:
       configMaps:

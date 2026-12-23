@@ -10,6 +10,7 @@ components:
 resources:
 #  - bambustudio/ks.yaml
   - bentopdf/ks.yaml
+  - engram/ks.yaml
   - glpi/ks.yaml
   - hello/ks.yaml
   - homepage/ks.yaml
