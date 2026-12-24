@@ -35,7 +35,7 @@ declare -A CHARTS_VERSION=(
     # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/charts/cloudnative-pg
     ["cloudnative-pg"]="0.30.0"
     # renovate: datasource=docker depName=ghcr.io/home-operations/charts-mirror/external-dns
-    ["cloudflare-dns"]="1.22.0"
+    ["cloudflare-dns"]="1.24.0"
     # renovate: datasource=docker depName=mirror.gcr.io/envoyproxy/gateway-helm
     ["envoy-gateway"]="v1.9.2"
     # renovate: datasource=docker depName=ghcr.io/grafana/helm-charts/grafana-operator
