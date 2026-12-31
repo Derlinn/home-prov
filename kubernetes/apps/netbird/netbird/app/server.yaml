@@ -51,6 +51,12 @@ spec:
         - name: netbird-server
           image: docker.io/netbirdio/netbird-server:0.77.1
           args: ["--config", "/etc/netbird/config.yaml"]
+          env:
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: netbird-db-cnpg-app
+                  key: password
           ports:
             - name: http
               containerPort: 80
