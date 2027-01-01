@@ -19,7 +19,7 @@ spec:
           app:
             image:
               repository: triliumnext/trilium
-              tag: v0.108.1
+              tag: v0.109.0
             env:
               TZ: Europe/Paris
               TRILIUM_MULTIFACTORAUTHENTICATION_OAUTHBASEURL: https://trilium.${DOMAIN}
